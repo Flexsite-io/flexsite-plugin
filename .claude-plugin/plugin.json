@@ -1,7 +1,7 @@
 {
   "name": "flexsite",
   "displayName": "FlexSite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Host Drupal and WordPress sites on FlexSite from Claude Code: create a project, run it locally with DDEV or Lando, deploy with a git push, fix a failed pipeline, move an existing Drupal site, and edit Drupal content by asking.",
   "author": {
     "name": "FlexSite",
@@ -23,7 +23,7 @@
     "drupal migration",
     "local development"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://flexsite.io/privacy-policy",
   "termsOfServiceUrl": "https://flexsite.io/terms",
   "supportUrl": "https://flexsite.io/contact-us",
