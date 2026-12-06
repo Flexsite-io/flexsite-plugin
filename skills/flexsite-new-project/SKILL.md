@@ -33,7 +33,7 @@ Use the `flexsite` MCP server. Ask the user whenever a choice is theirs (organiz
 8. Call `get_repository` with the `projectId`. If `provisioning` is true, tell the user the FlexLab repository is still being created and check again only when they ask.
 9. Sign in the FlexSite CLI on the host machine before cloning. The project's organization is the one the project was created in. The token needs `repo:write`.
    1. Run `flexsite auth status` on the host machine, not inside Lando or DDEV.
-      - `flexsite` is not found: tell the user to install it with `npm install -g @flexsiteio/cli` (Node.js 22 or later), then run it again.
+      - `flexsite` is not found: tell the user to install it themselves with `npm install -g @flexsiteio/cli` (Node.js 22 or later). Do not run the install yourself. When they say it is installed, run `flexsite auth status` again.
       - Signed in to the project's organization: go to step 10. Do not ask the user to log in again.
       - Signed in to a different organization, and the status lists a token for the project's organization: tell the user to run `flexsite auth use` and pick that organization.
       - Not signed in, or no saved token for the project's organization: continue with 2.
@@ -43,7 +43,7 @@ Use the `flexsite` MCP server. Ask the user whenever a choice is theirs (organiz
    5. When they say they have logged in, run `flexsite auth status` once. Continue only if the default organization owns the project.
 
    `lando flexsite auth login` and `ddev exec flexsite auth login` sign in the container only. Cloning uses the host machine's login.
-10. Tell the user to run `flexsite git setup` (or the credential command `get_repository` returned). It makes git ask the FlexSite CLI for a credential, so no token is pasted into chat or put in the remote URL.
+10. Tell the user to run `flexsite git setup`. It makes git ask the FlexSite CLI for a credential, so no token is pasted into chat or put in the remote URL.
 11. Clone with `flexsite git clone` using the clone URL from `get_repository`. Tell the user which branch maps to which environment, and that pushing a mapped branch deploys that environment.
 
 Never ask for, print, or commit a GitLab or FlexLab token.

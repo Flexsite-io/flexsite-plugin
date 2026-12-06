@@ -33,7 +33,7 @@ The site is a Drupal project on the user's machine, often from Pantheon or Acqui
 10. Call `get_repository`. If `provisioning` is true, tell the user and stop until they ask you to check again. Note the clone URL and the branch mapped to dev. Pushing that branch deploys dev.
 11. Sign in the FlexSite CLI on the host machine. The token needs `repo:write`, `database:import`, and `files:import`.
     1. Run `flexsite auth status` on the host machine, not inside Lando or DDEV.
-       - `flexsite` is not found: tell the user to install it with `npm install -g @flexsiteio/cli` (Node.js 22 or later), then run it again.
+       - `flexsite` is not found: tell the user to install it themselves with `npm install -g @flexsiteio/cli` (Node.js 22 or later). Do not run the install yourself. When they say it is installed, run `flexsite auth status` again.
        - Signed in to the organization that owns the project: continue to step 12. Do not ask the user to log in again.
        - Signed in to a different organization, and the status lists a token for the project's organization: tell the user to run `flexsite auth use` and pick that organization.
        - Not signed in, or no saved token for the project's organization: continue with 2.

@@ -17,7 +17,7 @@ On FlexSite, **pushing the branch mapped to an environment is the deploy.** Push
 The token needs `repo:write` only.
 
 1. Run `flexsite auth status` on the host machine, not inside Lando or DDEV.
-   - `flexsite` is not found: tell the user to install it with `npm install -g @flexsiteio/cli` (Node.js 22 or later), then run it again.
+   - `flexsite` is not found: tell the user to install it themselves with `npm install -g @flexsiteio/cli` (Node.js 22 or later). Do not run the install yourself. When they say it is installed, run `flexsite auth status` again.
    - Signed in to the organization that owns the project: do not ask the user to log in again. Go to `flexsite git setup`.
    - Signed in to a different organization, and the status lists a token for the project's organization: tell the user to run `flexsite auth use` and pick that organization.
    - Not signed in, or no saved token for the project's organization: continue with 2.
